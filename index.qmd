@@ -8,13 +8,25 @@ about:
   image-width: 14rem
   image-shape: rounded
   image-alt: "Shreyas Kousik"
+  # The first three links are the boxes, matching the menu at the top.
+  # Links with an icon form the row of icons below the boxes; their text is
+  # read by screen readers but not shown (see style/blog.scss).
   links:
-    - text: "Robot Danger Lab"
+    - text: "Research"
       href: https://robotdangerlab.me.gatech.edu/
+    - text: "Teaching"
+      href: teaching/index.qmd
+    - text: "Blog"
+      href: blog/index.qmd
     - text: "Google Scholar"
+      icon: line-scholar
       href: https://scholar.google.com/citations?user=cb0xkZ4AAAAJ&hl=en
-    # The Email button's address is filled in by the script at the end of this page.
+    - text: "GitHub"
+      icon: line-github
+      href: https://github.com/skousik/
+    # The Email icon's address is filled in by the script at the end of this page.
     - text: "Email"
+      icon: envelope
       href: "#email"
 ---
 
@@ -41,9 +53,9 @@ Email: shreyas.kousik (at) me.gatech.edu
 
 ```{=html}
 <script>
-// The Email button's address is put together here, in the visitor's browser,
+// The Email icon's address is put together here, in the visitor's browser,
 // so that the full address never appears in the page source for simple
-// scrapers to collect. Without JavaScript the button stays hidden and the
+// scrapers to collect. Without JavaScript the icon stays hidden and the
 // plain-text fallback above shows instead. To change the address, edit user
 // and domain below, and also the fallback text above.
 document.addEventListener("DOMContentLoaded", () => {

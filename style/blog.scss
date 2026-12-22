@@ -222,19 +222,24 @@ main .quarto-figure figcaption {
 }
 
 // ---- Home page (Quarto "trestles" about page) ----
-// The links under the photo are stacked buttons as wide as the photo, at every
-// screen width. They are outlined in the accent color and fill with it on hover.
-div.quarto-about-trestles .about-links {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+// The links under the photo sit in a three-column grid as wide as the photo.
+// Text links are stacked buttons that span all three columns; they are
+// outlined in the accent color and fill with it on hover. Links with an icon
+// take one column each, so the icons form an evenly spaced row below the
+// buttons. The selector starts with main so it outranks Quarto's own
+// flex layout for these links.
+main div.quarto-about-trestles .about-entity .about-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
-  margin-top: 0.5rem;
+  width: 14rem;
+  max-width: 100%;
+  margin: 0.5rem auto 0 auto;
 }
 
 div.quarto-about-trestles .about-links .about-link {
-  width: 14rem;
-  max-width: 100%;
+  grid-column: 1 / -1;
+  width: 100%;
   margin: 0;
   padding: 0.55rem 0.8rem;
   border: 1.5px solid $blog-accent;
@@ -256,7 +261,64 @@ div.quarto-about-trestles .about-links .about-link:focus-visible {
   text-decoration: none;
 }
 
-// The Email button appears only once the page's script has filled in the
+// An icon link shows only its icon; its text stays for screen readers. The
+// icons are thin-line and gray, like the light/dark switch in the header, and
+// turn the accent color on hover.
+div.quarto-about-trestles .about-links .about-link:has(> i.bi) {
+  grid-column: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  background: transparent;
+  color: $blog-meta;
+
+  .about-link-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: $blog-accent;
+  }
+}
+
+// Bootstrap Icons has only filled GitHub and Google Scholar logos, so these
+// two are drawn here as outlines with the same stroke weight as Bootstrap's
+// outline icons (the sun, moon, and envelope). The GitHub outline is Feather's
+// (MIT license); the Scholar outline traces the Scholar logo's cap and head.
+@mixin line-icon($paths) {
+  $svg: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>#{$paths}</svg>";
+  $url: url("data:image/svg+xml,#{$svg}");
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: $url no-repeat center / contain;
+  mask: $url no-repeat center / contain;
+}
+
+.bi-line-github::before {
+  @include line-icon("<path d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'/>");
+}
+
+.bi-line-scholar::before {
+  @include line-icon("<path d='M6.3 13.4 1.5 9.5 12 1.5l10.5 8-4.8 3.9'/><circle cx='12' cy='16.5' r='6.5'/>");
+}
+
+// The Email icon appears only once the page's script has filled in the
 // address; without JavaScript, the plain-text fallback shows instead.
 div.quarto-about-trestles .about-links .about-link[href$="#email"]:not(.email-ready) {
   display: none;
