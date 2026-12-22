@@ -10,7 +10,3 @@ listing:
   feed: true
 toc: false
 ---
-
-::: {.blog-tagline}
-Essays and notes on robotics research.
-:::

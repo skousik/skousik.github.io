@@ -96,13 +96,12 @@ h3 {
   font-weight: 700;
 }
 
-// ---- Small gray text: dates, author line, categories, tagline ----
+// ---- Small gray text: dates, author line, categories ----
 .quarto-title-meta,
 .quarto-title-meta-heading,
 .quarto-title-meta-contents,
 #title-block-header .description,
 .feed-date,
-.blog-tagline,
 .quarto-listing-category-title,
 .quarto-listing-category,
 #TOC,
@@ -132,11 +131,6 @@ h3 {
   letter-spacing: 0.04em;
   color: $blog-accent;
   opacity: 1;
-}
-
-.blog-tagline {
-  font-size: 0.8rem;
-  margin: -0.5rem 0 3rem 0;
 }
 
 // ---- Front page: posts stacked in one column ----
