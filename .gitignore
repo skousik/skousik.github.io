@@ -1,0 +1,10 @@
+# Quarto build output and caches.
+_site/
+.quarto/
+/.quarto/
+*_files/
+
+# Local tool and OS files.
+.claude/
+.DS_Store
+**/*.quarto_ipynb

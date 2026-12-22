@@ -1,0 +1,14 @@
+/*-- scss:defaults --*/
+// Light palette, taken from the old Blogspot blog (Blogger "Notable" theme, light variant).
+$blog-accent: #b54235 !default;             // links and "Read more"
+$blog-meta: rgba(0, 0, 0, 0.54) !default;   // dates, labels, tagline
+$blog-rule: rgba(0, 0, 0, 0.12) !default;   // thin separators
+
+$body-bg: #ffffff !default;
+$body-color: #000000 !default;
+$link-color: $blog-accent !default;
+$navbar-bg: $body-bg !default;
+$navbar-fg: $body-color !default;
+$navbar-hl: $blog-accent !default;
+$footer-bg: $body-bg !default;
+$footer-fg: $blog-meta !default;

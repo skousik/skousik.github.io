@@ -1,0 +1,15 @@
+---
+title: "Teaching"
+toc: false
+---
+
+## ME 3017: System Dynamics
+
+I taught ME 3017, System Dynamics, at Georgia Tech in the spring and fall of 2023, 2024, 2025, and 2026, and I will teach it again in spring 2027.
+The course has an interactive textbook with demos that run in the browser:
+
+[ME 3017 System Dynamics: An interactive textbook](/me3017-textbook/)
+
+## ME 8803: Robot Safety
+
+Coming soon (Fall 2027)!

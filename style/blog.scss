@@ -1,0 +1,273 @@
+/*-- scss:defaults --*/
+// Shared settings. Everything is set in Arial.
+$font-family-sans-serif: Arial, Helvetica, sans-serif !default;
+$font-size-root: 17px !default;
+$headings-font-weight: 400 !default;
+$line-height-base: 1.6 !default;
+
+/*-- scss:rules --*/
+// ---- Header: a plain bar with the blog name in large capitals ----
+.navbar {
+  border-bottom: 0;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+  box-shadow: none;
+}
+
+.navbar-brand .navbar-title,
+.navbar-brand {
+  font-size: 2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+// On a phone the name is smaller, so it fits beside the menu, switch, and search icons.
+@media (max-width: 575.98px) {
+  .navbar-brand .navbar-title,
+  .navbar-brand {
+    font-size: 1rem;
+  }
+}
+
+.navbar .nav-link {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $blog-meta;
+}
+
+// The light/dark switch shows "sun / moon" in both modes, so it reads as a
+// mode switch. The icons come from the Bootstrap Icons font that Quarto
+// already loads; the slash falls back to Arial.
+.quarto-color-scheme-toggle .bi::before,
+.quarto-color-scheme-toggle.alternate .bi::before,
+.quarto-color-scheme-toggle:not(.alternate) .bi::before {
+  content: "\f5a2\2009/\2009\f497"; // sun, slash, moon
+  background-image: none !important;
+  font-family: bootstrap-icons, Arial, sans-serif !important;
+  font-size: 1rem;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  color: $blog-meta;
+  vertical-align: -0.1em;
+}
+
+.quarto-color-scheme-toggle:hover .bi::before {
+  color: $blog-accent;
+}
+
+// ---- One centered reading column, as on the old blog ----
+main.content {
+  max-width: 40rem;
+}
+
+// ---- Titles: capitals, regular weight, with a short dash below ----
+h1.title,
+.feed-title {
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h1.title {
+  font-size: 1.7rem;
+}
+
+.quarto-title-block .quarto-title::after,
+.feed-dash {
+  content: "";
+  display: block;
+  width: 0.8rem;
+  border-top: 1px solid $body-color;
+  margin: 0.6rem 0 0.9rem 0.1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  border-bottom: 0;
+  margin-top: 2.2rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+// ---- Small gray text: dates, author line, categories, tagline ----
+.quarto-title-meta,
+.quarto-title-meta-heading,
+.quarto-title-meta-contents,
+#title-block-header .description,
+.feed-date,
+.blog-tagline,
+.quarto-listing-category-title,
+.quarto-listing-category,
+#TOC,
+.sidebar nav[role="doc-toc"] > h2 {
+  font-size: 0.75rem;
+  color: $blog-meta;
+}
+
+.quarto-title-meta-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+// A post's description is the summary on the front page and in the feed.
+// On the post itself it would repeat the opening lines, so it is hidden there.
+#title-block-header .description {
+  display: none;
+}
+
+.quarto-category,
+.quarto-title .quarto-categories .quarto-category {
+  border: 0;
+  padding: 0;
+  margin-right: 0.8rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $blog-accent;
+  opacity: 1;
+}
+
+.blog-tagline {
+  font-size: 0.8rem;
+  margin: -0.5rem 0 3rem 0;
+}
+
+// ---- Front page: posts stacked in one column ----
+.feed-item {
+  margin-bottom: 4rem;
+}
+
+// Covers are shown whole, at most 20rem tall, as the old blog showed them.
+.feed-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 20rem;
+  margin-bottom: 0.8rem;
+}
+
+.feed-title {
+  font-size: 1.4rem;
+  margin: 0.3rem 0 0 0;
+
+  a {
+    color: $body-color;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: $blog-accent;
+  }
+}
+
+.feed-description {
+  margin-bottom: 0.6rem;
+}
+
+.feed-more {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+// ---- Links, footer, and demo details ----
+main a {
+  text-decoration: none;
+}
+
+main a:hover {
+  text-decoration: underline;
+}
+
+.nav-footer {
+  border-top: 1px solid $blog-rule;
+  font-size: 0.75rem;
+}
+
+// Images in posts sit centered in the column, as on the old blog.
+main p > img:only-child,
+main .quarto-figure img {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  height: auto;
+}
+
+main .quarto-figure figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: $blog-meta;
+}
+
+// The note at the end of a post moved from the old Blogspot blog.
+.blogspot-note {
+  margin-top: 3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid $blog-rule;
+  font-size: 0.75rem;
+  color: $blog-meta;
+}
+
+// Hide the copy button that Quarto adds for a demo's hidden code.
+.code-copy-outer-scaffold:has(> .sourceCode.hidden) {
+  display: none;
+}
+
+// ---- Home page (Quarto "trestles" about page) ----
+// The links under the photo are stacked buttons as wide as the photo, at every
+// screen width. They are outlined in the accent color and fill with it on hover.
+div.quarto-about-trestles .about-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+div.quarto-about-trestles .about-links .about-link {
+  width: 14rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid $blog-accent;
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: $blog-accent;
+  background: transparent;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+div.quarto-about-trestles .about-links .about-link:hover,
+div.quarto-about-trestles .about-links .about-link:focus-visible {
+  background: $blog-accent;
+  color: $body-bg;
+  text-decoration: none;
+}
+
+// The Email button appears only once the page's script has filled in the
+// address; without JavaScript, the plain-text fallback shows instead.
+div.quarto-about-trestles .about-links .about-link[href$="#email"]:not(.email-ready) {
+  display: none;
+}
+
+.email-fallback {
+  font-size: 0.85rem;
+  color: $blog-meta;
+}
+
+// The home page is wider than a post, to fit the photo beside the text.
+main.content:has(div.quarto-about-trestles) {
+  max-width: 56rem;
+}

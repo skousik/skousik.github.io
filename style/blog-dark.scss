@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+// Dark palette: the same design with the black-on-white roles swapped.
+$blog-accent: #e8897c !default;
+$blog-meta: rgba(255, 255, 255, 0.62) !default;
+$blog-rule: rgba(255, 255, 255, 0.16) !default;
+
+$body-bg: #151515 !default;
+$body-color: #e9e9e9 !default;
+$link-color: $blog-accent !default;
+$navbar-bg: $body-bg !default;
+$navbar-fg: $body-color !default;
+$navbar-hl: $blog-accent !default;
+$code-bg: #222222 !default;
+$input-bg: #222222 !default;
+$input-color: $body-color !default;
+$footer-bg: $body-bg !default;
+$footer-fg: $blog-meta !default;

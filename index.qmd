@@ -1,0 +1,63 @@
+---
+pagetitle: "Shreyas Kousik"
+toc: false
+about:
+  id: about
+  template: trestles
+  image: images/headshot.jpg
+  image-width: 14rem
+  image-shape: rounded
+  image-alt: "Shreyas Kousik"
+  links:
+    - text: "Robot Danger Lab"
+      href: https://robotdangerlab.me.gatech.edu/
+    - text: "Google Scholar"
+      href: https://scholar.google.com/citations?user=cb0xkZ4AAAAJ&hl=en
+    # The Email button's address is filled in by the script at the end of this page.
+    - text: "Email"
+      href: "#email"
+---
+
+::: {#about}
+
+I'm an assistant professor in the George W. Woodruff School of Mechanical Engineering at Georgia Tech.
+I study how to make robots safe and practical.
+
+My work bridges the gap between theory and application, so that formal safety guarantees are practical to implement on real-world systems.
+I use techniques from control theory, robot motion planning, and data-driven design.
+For the latest news, see my lab's website, the [Robot Danger Lab](https://robotdangerlab.me.gatech.edu/).
+
+I received a B.S. in Mechanical Engineering from Georgia Tech in 2014, and M.S. and Ph.D. degrees in Mechanical Engineering from the University of Michigan in 2020.
+I was a postdoc at Stanford from 2020 to 2022.
+
+I also read a lot of sci-fi, with a focus on authors from groups underrepresented in STEM, and I write about it on my [blog](blog/index.qmd).
+Feel free to reach out if you'd like to chat about any of this!
+
+::: {.email-fallback}
+Email: shreyas.kousik (at) me.gatech.edu
+:::
+
+:::
+
+```{=html}
+<script>
+// The Email button's address is put together here, in the visitor's browser,
+// so that the full address never appears in the page source for simple
+// scrapers to collect. Without JavaScript the button stays hidden and the
+// plain-text fallback above shows instead. To change the address, edit user
+// and domain below, and also the fallback text above.
+document.addEventListener("DOMContentLoaded", () => {
+  const user = "shreyas.kousik";
+  const domain = ["me", "gatech", "edu"].join(".");
+  const address = user + "\u0040" + domain;
+  for (const link of document.querySelectorAll('.about-link[href$="#email"]')) {
+    link.href = "mailto:" + address;
+    link.title = address;
+    link.classList.add("email-ready");
+  }
+  for (const note of document.querySelectorAll(".email-fallback")) {
+    note.remove();
+  }
+});
+</script>
+```

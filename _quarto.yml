@@ -1,0 +1,52 @@
+project:
+  type: website
+  output-dir: _site
+  # The home page, the teaching page, and the blog are one site.
+  # A post in blog/my-short-title/ is served at shreyaskousik.com/blog/my-short-title/.
+  # The ME 3017 textbook is a separate repository, served at /me3017-textbook/.
+  render:
+    - index.qmd
+    - teaching/index.qmd
+    - blog/index.qmd
+    - "blog/*/index.qmd"
+    - "!blog/_drafts/"
+
+website:
+  title: "Shreyas Kousik"
+  description: "Assistant professor of mechanical engineering at Georgia Tech, working on safe and practical robots."
+  site-url: https://shreyaskousik.com
+  navbar:
+    left:
+      - text: "Research"
+        href: https://robotdangerlab.me.gatech.edu/
+      - text: "Teaching"
+        href: teaching/index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+    right:
+      - icon: rss
+        href: blog/index.xml
+        aria-label: "Blog RSS feed"
+  page-footer:
+    center: "Text and figures © Shreyas Kousik."
+  search: true
+
+format:
+  html:
+    theme:
+      light: [cosmo, style/blog-light.scss, style/blog.scss]
+      dark: [cosmo, style/blog-dark.scss, style/blog.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-depth: 3
+    html-math-method: mathjax
+    code-copy: true
+    code-overflow: wrap
+    fig-cap-location: bottom
+    link-citations: true
+
+# Pages are plain markdown plus Observable JS, so no Jupyter or R is needed.
+engine: markdown
+
+execute:
+  freeze: false

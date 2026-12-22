@@ -1,0 +1,16 @@
+---
+pagetitle: "Blog"
+listing:
+  contents:
+    - "*/index.qmd"
+  sort: "date desc"
+  template: listing.ejs
+  date-format: "MMMM D, YYYY"
+  categories: false
+  feed: true
+toc: false
+---
+
+::: {.blog-tagline}
+Essays and notes on robotics research.
+:::

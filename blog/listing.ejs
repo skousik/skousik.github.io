@@ -1,0 +1,16 @@
+<div class="list">
+<% for (const item of items) { %>
+<article class="feed-item" <%= metadataAttrs(item) %>>
+  <% if (item.image) { %>
+  <a href="<%- item.path %>"><img class="feed-image" src="<%- item.image %>" alt="" loading="lazy"></a>
+  <% } %>
+  <div class="feed-date listing-date"><%= item.date %></div>
+  <h2 class="feed-title"><a href="<%- item.path %>" class="listing-title"><%= item.title %></a></h2>
+  <div class="feed-dash"></div>
+  <% if (item.description) { %>
+  <p class="feed-description listing-description"><%= item.description %></p>
+  <% } %>
+  <a class="feed-more" href="<%- item.path %>">Read more</a>
+</article>
+<% } %>
+</div>
